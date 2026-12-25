@@ -43,6 +43,8 @@ You don't need to do any of this by hand. It's here so you can check it, or fix 
 | Blur my Shell → Overview → Background | Follow system theme | Off |
 | | Pipeline | Default |
 | Simple Desktop → Appearance | Theme | **Dark** |
+| | Background fill | Color, white |
+| | Transparency | Fixed, 50% |
 | Simple Desktop → Start Menu → Start Menu Options | Match Taskbar Theme | **Off** |
 | | Start Menu Theme | GNOME Shell |
 | SimpleWeather → Details | Theme | System |
@@ -62,6 +64,10 @@ Three settings still need changing, and the installer does it:
 ### Why is Simple Desktop set to Dark?
 
 It looks backwards, but it's what makes the taskbar match the popups. On Light, or on System with this theme, Simple Desktop adds its own white layer over the blur, and the taskbar ends up much whiter than everything else. On Dark it doesn't add that layer, and this theme supplies the dark text.
+
+### Why a white background if the taskbar is blurred?
+
+It's only for the moment after you log in. Blur my Shell waits until GNOME has finished starting, and until then Simple Desktop draws its own background, which is dark on the Dark theme. White at 50% is close to the finished look, so you don't see a dark flash. Once the blur starts, these two settings are ignored, and Simple Desktop greys them out.
 
 ### What about the start menu?
 

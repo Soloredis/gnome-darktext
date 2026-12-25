@@ -93,6 +93,10 @@ $EXT/blur-my-shell/overview/pipeline reset
 $EXT/blur-my-shell/panel/unblur-in-overview false
 $EXT/simple-taskbar/panel-theme-follow-system false
 $EXT/simple-taskbar/panel-theme 'dark'
+$EXT/simple-taskbar/custom-panel-color-enabled true
+$EXT/simple-taskbar/custom-panel-color '#ffffff'
+$EXT/simple-taskbar/transparency-enabled true
+$EXT/simple-taskbar/transparency-level 50
 $EXT/simple-taskbar/start-menu-follow-panel-theme false
 $EXT/simple-taskbar/start-menu-theme 'shell'
 $EXT/simple-weather/theme reset
