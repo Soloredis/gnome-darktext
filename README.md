@@ -91,7 +91,7 @@ User Themes, Blur my Shell, Simple Desktop, SimpleWeather, Just Perfection, Mosa
 
 I use [Adwair](https://github.com/kusaida/Adwair). It isn't downloaded for you. If you install it first, the full setup selects it.
 
-## Ubuntu
+## Ubuntu + GNOME 50
 
 Ubuntu adds its own dock and tiling, and both get in the way here. I suggest turning them off:
 
