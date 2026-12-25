@@ -1,0 +1,59 @@
+/*
+ * DarkText: dark text for the GNOME Shell panel and popups while apps stay dark.
+ * Loads GNOME's own light style, then fixes the few parts that need it.
+ */
+@import url("resource:///org/gnome/shell/theme/gnome-shell-light.css");
+
+/* Panel. GNOME turns this text white in the overview, so keep it dark there too. */
+#panel,
+#panel:overview .panel-button,
+#panel:overview .panel-button.clock-display {
+  color: #222226;
+}
+
+#panel:overview .panel-button#panelActivities .workspace-dot {
+  background-color: #222226;
+}
+
+/* Screen recording and sharing buttons are red and orange, so they need white. */
+#panel:overview .panel-button.screen-recording-indicator,
+#panel:overview .panel-button.screen-sharing-indicator {
+  color: #fafafb;
+}
+
+/* "No Notifications" text and bell */
+.message-list .message-list-placeholder {
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* Simple Desktop: start button icon, which is white when the taskbar is set to Dark */
+.simple-taskbar-start StIcon {
+  color: #222226;
+}
+
+/* SimpleWeather: popup text */
+.swa-day StLabel,
+.swa-night StLabel,
+.swa-day StIcon,
+.swa-night StIcon,
+.swa-provider-credit {
+  color: #222226;
+}
+
+/* SimpleWeather: forecast card and buttons. Lower the last number to show more blur. */
+.swa-day .button,
+.swa-night .button {
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.swa-day .button:hover,
+.swa-night .button:hover {
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+/* SimpleWeather: dark pill behind the white page dots */
+.sw-carousel-indic {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 99px;
+  padding: 4px 8px;
+}
