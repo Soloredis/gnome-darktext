@@ -8,7 +8,15 @@ GNOME has one light/dark switch for everything. This keeps it on dark for apps a
 
 Made for GNOME 51. Other versions may work but haven't been tried.
 
-## Install
+There are two ways to use it:
+
+| | [Theme only](#install-the-theme) | [Full setup](#install-the-full-setup) |
+| --- | --- | --- |
+| **For** | You like the look | You want my whole desktop |
+| **Extensions** | You install four | It downloads all eight |
+| **Changes** | The look of the panel, popups and taskbar | That, plus tiling, shortcuts and other personal choices |
+
+## Install the theme
 
 **1. Install these extensions** from [Extension Manager](https://flathub.org/apps/com.mattjakeman.ExtensionManager) and turn them on:
 
@@ -27,9 +35,9 @@ curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/insta
 
 **3. Log out and back in.**
 
-The installer saves your current values for every setting it changes, so you can undo it later.
+The installers save your current values for every setting they change, so you can undo it later.
 
-## What the installer changes
+## What the theme installer changes
 
 You don't need to do any of this by hand. It's here so you can check it, or fix one thing without running the installer again.
 
@@ -45,6 +53,10 @@ You don't need to do any of this by hand. It's here so you can check it, or fix 
 | Simple Desktop → Appearance | Theme | **Dark** |
 | | Background fill | Color, white |
 | | Transparency | Fixed, 50% |
+| Simple Desktop | Floating taskbar | On, corner radius 14 |
+| | Start button | App grid icon, with a separator |
+| | Activities button | Hidden |
+| | Super key opens the start menu | Off, so it opens the overview |
 | Simple Desktop → Start Menu → Start Menu Options | Match Taskbar Theme | **Off** |
 | | Start Menu Theme | GNOME Shell |
 | SimpleWeather → Details | Theme | System |
@@ -75,9 +87,76 @@ Setting the taskbar to Dark is only meant to fix the taskbar. The start menu has
 
 That setting only counts when **Match Taskbar Theme** is off, so the installer turns it off. Otherwise the menu copies the taskbar's theme instead.
 
+## Install the full setup
+
+This is my own desktop, so it's opinionated. It changes shortcuts and turns on automatic tiling. Read the lists below first.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/full.sh | bash
+```
+
+Log out and back in, then set your city in SimpleWeather.
+
+To leave general GNOME settings alone (accent colour, window buttons, shortcuts and so on), use this instead:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/full.sh | bash -s -- --no-desktop
+```
+
+It downloads the extensions from [extensions.gnome.org](https://extensions.gnome.org), matched to your GNOME version, and skips any you already have. If an optional one isn't available for your version, it tells you and carries on.
+
+### Extensions
+
+User Themes, Blur my Shell, Simple Desktop, SimpleWeather, Just Perfection, Mosaic, Rounded Window Corners Native, and AppIndicator and KStatusNotifierItem Support.
+
+### Settings on top of the theme
+
+| Where | What |
+| --- | --- |
+| Just Perfection | Hides Activities, and the events, weather and world clocks in the calendar. Starts on the desktop. Workspace previews always show in the overview, at 14%. Double-tapping Super no longer opens the app grid. |
+| Mosaic | Tiles windows automatically, 2 px gaps, 4 px border, no panel icon, resize shortcuts off |
+| Blur my Shell | Dark blur behind Files, Settings, Console, Tweaks, Weather and Extension Manager. Panel and dock blur whatever is behind them, not just the wallpaper. |
+| SimpleWeather | Left side of the panel, US units |
+| Simple Desktop | My pinned apps in the start menu |
+| GNOME | Teal accent, minimise and maximise buttons, no hot corner, no edge tiling (Mosaic does that) |
+
+### Shortcuts
+
+| Keys | Does |
+| --- | --- |
+| `Alt` + arrows | Move focus between windows |
+| `Alt` + `Q` | Close window |
+| `Alt` + `H` | Minimise window |
+| `Super` + `Shift` + `S` | Screenshot |
+| `Super` + `Shift` + `O` | Change tile direction |
+
+`Alt` + `Left` and `Alt` + `Right` normally mean Back and Forward in browsers and Files. With this setup they move between windows instead.
+
+### Icons
+
+I use [Adwair](https://github.com/kusaida/Adwair). It isn't downloaded for you. If you install it first, the full setup selects it.
+
+## Ubuntu
+
+Ubuntu adds its own dock and tiling, and both get in the way here. I suggest turning them off:
+
+**Ubuntu Dock**, for both the theme and the full setup. Otherwise you'll have a dock and a taskbar.
+
+```bash
+gnome-extensions disable ubuntu-dock@ubuntu.com
+```
+
+**Enhanced Tiling**, for the full setup. It does the same job as Mosaic, and the two can clash.
+
+```bash
+gnome-extensions disable tiling-assistant@ubuntu.com
+```
+
+To get either one back, run the same command with `enable`. The installers remind you about these, but don't turn them off for you. I haven't tested this on Ubuntu.
+
 ## Update
 
-Run the install command again.
+Run the same install command again.
 
 ## Uninstall
 
@@ -85,7 +164,7 @@ Run the install command again.
 curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/uninstall.sh | bash
 ```
 
-This removes the theme and puts your old settings back. Your extensions stay installed.
+This works for both. It removes the theme and puts your old settings back. The extensions stay on your computer, but any that the full setup turned on are turned off again.
 
 ## Troubleshooting
 

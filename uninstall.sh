@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Removes the DarkText theme and restores the settings from before install.sh ran.
+# Removes the DarkText theme and restores the settings from before install.sh or full.sh ran.
 set -euo pipefail
 
 THEME_DIR="$HOME/.themes/LightBlur-Yaru"

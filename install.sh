@@ -97,6 +97,12 @@ $EXT/simple-taskbar/custom-panel-color-enabled true
 $EXT/simple-taskbar/custom-panel-color '#ffffff'
 $EXT/simple-taskbar/transparency-enabled true
 $EXT/simple-taskbar/transparency-level 50
+$EXT/simple-taskbar/taskbar-floating true
+$EXT/simple-taskbar/taskbar-corner-radius 14
+$EXT/simple-taskbar/start-button-custom-icon 'theme:app-grid'
+$EXT/simple-taskbar/show-start-button-separator true
+$EXT/simple-taskbar/activities-button-visible false
+$EXT/simple-taskbar/start-menu-super-key false
 $EXT/simple-taskbar/start-menu-follow-panel-theme false
 $EXT/simple-taskbar/start-menu-theme 'shell'
 $EXT/simple-weather/theme reset
@@ -133,11 +139,24 @@ while read -r key value; do
   fi
 done <<<"$SETTINGS"
 
-gnome-extensions enable "$USER_THEMES" ||
-  echo "Couldn't turn on User Themes. Turn it on in Extension Manager."
+# full.sh turns on every extension itself.
+if [ -z "${DARKTEXT_FULL:-}" ]; then
+  gnome-extensions enable "$USER_THEMES" ||
+    echo "Couldn't turn on User Themes. Turn it on in Extension Manager."
+fi
+
+if [ -d /usr/share/gnome-shell/extensions/ubuntu-dock@ubuntu.com ]; then
+  echo
+  echo "Ubuntu: its own dock will show as well as Simple Desktop's taskbar. To turn it off:"
+  echo "  gnome-extensions disable ubuntu-dock@ubuntu.com"
+fi
 
 echo
-echo "DarkText is installed. Log out and back in to finish."
+if [ -z "${DARKTEXT_FULL:-}" ]; then
+  echo "DarkText is installed. Log out and back in to finish."
+else
+  echo "Theme installed."
+fi
 }
 
 main
