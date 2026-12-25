@@ -107,7 +107,15 @@ gnome-extensions disable ubuntu-dock@ubuntu.com
 gnome-extensions disable tiling-assistant@ubuntu.com
 ```
 
-To get either one back, run the same command with `enable`. The installers remind you about these, but don't turn them off for you. I haven't tested this on Ubuntu.
+**Rounded corners on GNOME 50** (Ubuntu 26.04). The full setup installs Rounded Window Corners Native. If it doesn't work properly on GNOME 50, use [Rounded Window Corners Reborn](https://extensions.gnome.org/extension/7048/rounded-window-corners-reborn/) instead. Turn Native off first, so you aren't running both:
+
+```bash
+gnome-extensions disable rounded-window-corners@ztrahmet.github.io
+```
+
+Then install Reborn from Extension Manager.
+
+To get any of these back, run the same command with `enable`. The installers remind you about the dock and Enhanced Tiling, but don't turn them off for you. I haven't tested this on Ubuntu.
 
 ## Update
 
