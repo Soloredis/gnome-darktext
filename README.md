@@ -15,7 +15,7 @@ Made for GNOME 51. Other versions may work but haven't been tried.
 | Extension | What it does here |
 | --- | --- |
 | User Themes | Loads the theme (required) |
-| Blur my Shell | The light blur |
+| Blur my Shell | The light blur (required) |
 | Simple Desktop (Simple Taskbar) | The taskbar and start menu |
 | SimpleWeather | The weather popup (optional) |
 
@@ -41,11 +41,18 @@ You don't need to do any of this by hand. It's here so you can check it, or fix 
 | | Pipeline | Default (Light mode) |
 | Blur my Shell → Popups | Follow system theme | Off |
 | | Pipeline | Default (Light mode) |
+| | Inner element styling | **Light** |
+| Blur my Shell → Dock | Follow system theme | Off |
+| | Pipeline | Default (Light mode) |
 | | Inner element styling | Light |
 | Simple Desktop → Appearance | Theme | **Dark** |
 | Simple Desktop → Start Menu → Start Menu Options | Match Taskbar Theme | **Off** |
 | | Start Menu Theme | GNOME Shell |
 | SimpleWeather → Details | Theme | System |
+
+### Why change Blur my Shell at all?
+
+By default its panel, popups and dock follow the system's light/dark mode, so with dark apps they'd get the dark blur and white text. GNOME themes can't create blur, and they can't override an extension's own text colours, so this part has to be set in Blur my Shell.
 
 ### Why is Simple Desktop set to Dark?
 
@@ -72,6 +79,8 @@ This removes the theme and puts your old settings back. Your extensions stay ins
 ## Troubleshooting
 
 **Nothing changed.** Log out and back in. Then check that User Themes is on and **DarkText** is selected in its settings.
+
+**The calendar text is white.** In Blur my Shell's Popups settings, set **Inner element styling** to **Light**.
 
 **The taskbar is much whiter than the popups.** Set Simple Desktop's theme to **Dark**.
 

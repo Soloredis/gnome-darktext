@@ -15,6 +15,7 @@ STATE_DIR="$HOME/.local/share/gnome-darktext"
 BACKUP="$STATE_DIR/previous-settings"
 EXT=/org/gnome/shell/extensions
 USER_THEMES=user-theme@gnome-shell-extensions.gcampax.github.com
+BLUR=blur-my-shell@aunetx
 
 if [ "$(id -u)" -eq 0 ]; then
   echo "Run this as your normal user, not with sudo." >&2
@@ -28,20 +29,35 @@ for tool in dconf gnome-extensions; do
   fi
 done
 
-has_extension() {
-  [ -d "$HOME/.local/share/gnome-shell/extensions/$1" ] ||
-    [ -d "/usr/share/gnome-shell/extensions/$1" ]
+extension_dir() {
+  local dir
+  for dir in "$HOME/.local/share/gnome-shell/extensions/$1" "/usr/share/gnome-shell/extensions/$1"; do
+    if [ -d "$dir" ]; then
+      echo "$dir"
+      return
+    fi
+  done
+  return 1
 }
 
-if ! has_extension "$USER_THEMES"; then
-  echo "User Themes isn't installed. Get it from Extension Manager, then run this again." >&2
-  exit 1
-fi
+while read -r uuid name; do
+  if ! extension_dir "$uuid" >/dev/null; then
+    echo "$name isn't installed. Get it from Extension Manager, then run this again." >&2
+    exit 1
+  fi
+done <<EOF
+$USER_THEMES User Themes
+$BLUR Blur my Shell
+EOF
+
+# "Light" is stored as 1 up to Blur my Shell 80 and as 0 from 81.
+# Blur my Shell converts the saved number itself when it updates.
+blur_version="$(grep -oE '"version": *[0-9]+' "$(extension_dir "$BLUR")/metadata.json" | grep -oE '[0-9]+$' || true)"
+if [ "${blur_version:-80}" -ge 81 ]; then light=0; else light=1; fi
 
 while read -r uuid name; do
-  has_extension "$uuid" || echo "Note: $name isn't installed. Its settings will apply once you add it."
+  extension_dir "$uuid" >/dev/null || echo "Note: $name isn't installed. Its settings will apply once you add it."
 done <<'EOF'
-blur-my-shell@aunetx Blur my Shell
 simple-taskbar@sultech Simple Desktop
 simple-weather@romanlefler.com SimpleWeather
 EOF
@@ -66,7 +82,10 @@ $EXT/blur-my-shell/panel/pipeline 'pipeline_default_light'
 $EXT/blur-my-shell/panel/gradient-panel reset
 $EXT/blur-my-shell/popup/pipeline-auto-mode false
 $EXT/blur-my-shell/popup/pipeline 'pipeline_default_light'
-$EXT/blur-my-shell/popup/style-popup 0
+$EXT/blur-my-shell/popup/style-popup $light
+$EXT/blur-my-shell/dash-to-dock/pipeline-auto-mode false
+$EXT/blur-my-shell/dash-to-dock/pipeline 'pipeline_default_light'
+$EXT/blur-my-shell/dash-to-dock/style-dash-to-dock $light
 $EXT/simple-taskbar/panel-theme-follow-system false
 $EXT/simple-taskbar/panel-theme 'dark'
 $EXT/simple-taskbar/start-menu-follow-panel-theme false
