@@ -31,6 +31,14 @@
   color: #222226;
 }
 
+/*
+ * Simple Desktop: line next to the start button. The extension sets it to white
+ * and a theme can't override that, so this covers it with a dark inner shadow.
+ */
+.simple-taskbar-separator {
+  box-shadow: inset 0 0 0 50px rgba(0, 0, 0, 0.35);
+}
+
 /* SimpleWeather: popup text */
 .swa-day StLabel,
 .swa-night StLabel,
