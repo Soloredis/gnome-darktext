@@ -2,7 +2,7 @@
 # Removes the DarkText theme and restores the settings from before install.sh ran.
 set -euo pipefail
 
-THEME_DIR="$HOME/.themes/DarkText"
+THEME_DIR="$HOME/.themes/LightBlur-Yaru"
 STATE_DIR="$HOME/.local/share/gnome-darktext"
 BACKUP="$STATE_DIR/previous-settings"
 

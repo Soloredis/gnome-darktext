@@ -5,12 +5,13 @@
 set -euo pipefail
 
 REPO_URL="${DARKTEXT_URL:-https://raw.githubusercontent.com/Soloredis/gnome-darktext/main}"
-CSS=theme/DarkText/gnome-shell/gnome-shell.css
+CSS=theme/LightBlur-Yaru/gnome-shell/gnome-shell.css
 
 # Everything runs inside main, so a download that gets cut off does nothing.
 main() {
 
-THEME_DIR="$HOME/.themes/DarkText"
+THEME=LightBlur-Yaru
+THEME_DIR="$HOME/.themes/$THEME"
 STATE_DIR="$HOME/.local/share/gnome-darktext"
 BACKUP="$STATE_DIR/previous-settings"
 EXT=/org/gnome/shell/extensions
@@ -50,10 +51,10 @@ $USER_THEMES User Themes
 $BLUR Blur my Shell
 EOF
 
-# "Light" is stored as 1 up to Blur my Shell 80 and as 0 from 81.
-# Blur my Shell converts the saved number itself when it updates.
-blur_version="$(grep -oE '"version": *[0-9]+' "$(extension_dir "$BLUR")/metadata.json" | grep -oE '[0-9]+$' || true)"
-if [ "${blur_version:-80}" -ge 81 ]; then light=0; else light=1; fi
+# Blur my Shell treats a theme as light when its path contains "yaru" and not "dark".
+case "${THEME_DIR,,}" in
+  *dark*) echo "Note: your home folder's name contains 'dark', so Blur my Shell will treat this theme as dark." ;;
+esac
 
 while read -r uuid name; do
   extension_dir "$uuid" >/dev/null || echo "Note: $name isn't installed. Its settings will apply once you add it."
@@ -77,36 +78,44 @@ fi
 # Every setting this script changes: path, then value ("reset" means the default).
 SETTINGS="
 /org/gnome/desktop/interface/color-scheme 'prefer-dark'
-$EXT/blur-my-shell/panel/pipeline-auto-mode false
-$EXT/blur-my-shell/panel/pipeline 'pipeline_default_light'
+$EXT/blur-my-shell/panel/pipeline-auto-mode reset
+$EXT/blur-my-shell/panel/pipeline reset
 $EXT/blur-my-shell/panel/gradient-panel reset
-$EXT/blur-my-shell/popup/pipeline-auto-mode false
-$EXT/blur-my-shell/popup/pipeline 'pipeline_default_light'
-$EXT/blur-my-shell/popup/style-popup $light
-$EXT/blur-my-shell/dash-to-dock/pipeline-auto-mode false
-$EXT/blur-my-shell/dash-to-dock/pipeline 'pipeline_default_light'
-$EXT/blur-my-shell/dash-to-dock/style-dash-to-dock $light
+$EXT/blur-my-shell/popup/pipeline-auto-mode reset
+$EXT/blur-my-shell/popup/pipeline reset
+$EXT/blur-my-shell/popup/style-popup reset
+$EXT/blur-my-shell/dash-to-dock/pipeline-auto-mode reset
+$EXT/blur-my-shell/dash-to-dock/pipeline reset
+$EXT/blur-my-shell/dash-to-dock/style-dash-to-dock reset
+$EXT/blur-my-shell/applications/pipeline-auto-mode false
+$EXT/blur-my-shell/overview/pipeline-auto-mode false
+$EXT/blur-my-shell/overview/pipeline reset
+$EXT/blur-my-shell/panel/unblur-in-overview false
 $EXT/simple-taskbar/panel-theme-follow-system false
 $EXT/simple-taskbar/panel-theme 'dark'
 $EXT/simple-taskbar/start-menu-follow-panel-theme false
 $EXT/simple-taskbar/start-menu-theme 'shell'
 $EXT/simple-weather/theme reset
-$EXT/user-theme/name 'DarkText'
+$EXT/user-theme/name '$THEME'
 "
 
-# Remember the old values once, so running this again doesn't overwrite them.
-if [ ! -f "$BACKUP" ]; then
-  mkdir -p "$STATE_DIR"
-  while read -r key _; do
-    [ -n "$key" ] || continue
+# Remember each old value once, so running this again doesn't overwrite it.
+mkdir -p "$STATE_DIR"
+touch "$BACKUP"
+while read -r key _; do
+  [ -n "$key" ] || continue
+  if ! grep -q "^$key " "$BACKUP"; then
     old="$(dconf read "$key")"
-    echo "$key ${old:-reset}"
-  done <<<"$SETTINGS" >"$BACKUP.tmp"
-  mv "$BACKUP.tmp" "$BACKUP"
-fi
+    echo "$key ${old:-reset}" >>"$BACKUP"
+  fi
+done <<<"$SETTINGS"
 
 mkdir -p "$THEME_DIR/gnome-shell"
 mv "$NEW_CSS" "$THEME_DIR/gnome-shell/gnome-shell.css"
+
+# Remove the folder this theme used before it was renamed.
+rm -f "$HOME/.themes/DarkText/gnome-shell/gnome-shell.css"
+rmdir "$HOME/.themes/DarkText/gnome-shell" "$HOME/.themes/DarkText" 2>/dev/null || true
 
 # Clear the theme first so GNOME reloads it if it was already selected.
 dconf write "$EXT/user-theme/name" "''"

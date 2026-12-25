@@ -36,23 +36,28 @@ You don't need to do any of this by hand. It's here so you can check it, or fix 
 | Where | Setting | Value |
 | --- | --- | --- |
 | Settings → Appearance | Style | Dark |
-| User Themes | Theme | DarkText |
-| Blur my Shell → Panel | Follow system theme | Off |
-| | Pipeline | Default (Light mode) |
-| Blur my Shell → Popups | Follow system theme | Off |
-| | Pipeline | Default (Light mode) |
-| | Inner element styling | **Light** |
-| Blur my Shell → Dock | Follow system theme | Off |
-| | Pipeline | Default (Light mode) |
-| | Inner element styling | Light |
+| User Themes | Theme | LightBlur-Yaru |
+| Blur my Shell → Panel, Popups, Dock | Pipeline and styling | Defaults |
+| Blur my Shell → Panel | Disable in overview | Off |
+| Blur my Shell → Applications | Follow system theme | Off |
+| Blur my Shell → Overview → Background | Follow system theme | Off |
+| | Pipeline | Default |
 | Simple Desktop → Appearance | Theme | **Dark** |
 | Simple Desktop → Start Menu → Start Menu Options | Match Taskbar Theme | **Off** |
 | | Start Menu Theme | GNOME Shell |
 | SimpleWeather → Details | Theme | System |
 
-### Why change Blur my Shell at all?
+### How does the theme control Blur my Shell?
 
-By default its panel, popups and dock follow the system's light/dark mode, so with dark apps they'd get the dark blur and white text. GNOME themes can't create blur, and they can't override an extension's own text colours, so this part has to be set in Blur my Shell.
+Blur my Shell's automatic mode picks light or dark styling. Normally that follows the system, but it makes an exception for Ubuntu's Yaru themes and goes by the theme's name instead. This theme has "Yaru" in its folder name, so automatic mode sees it as light, and the panel, popups and dock get light blur with dark text at their default settings.
+
+It isn't Ubuntu's Yaru theme and contains nothing from it. **Don't rename the folder**, and don't add "dark" to its name, or this stops working.
+
+Three settings still need changing, and the installer does it:
+
+- **Applications:** without this, app windows would get a light blur behind dark apps.
+- **Overview background:** without this, it would turn light. If you'd like it light, turn **Follow system theme** back on.
+- **Panel, Disable in overview:** the panel normally loses its blur in the overview, which would leave dark text on a dark background.
 
 ### Why is Simple Desktop set to Dark?
 
@@ -78,9 +83,9 @@ This removes the theme and puts your old settings back. Your extensions stay ins
 
 ## Troubleshooting
 
-**Nothing changed.** Log out and back in. Then check that User Themes is on and **DarkText** is selected in its settings.
+**Nothing changed.** Log out and back in. Then check that User Themes is on and **LightBlur-Yaru** is selected in its settings.
 
-**The calendar text is white.** In Blur my Shell's Popups settings, set **Inner element styling** to **Light**.
+**The calendar text is white.** In Blur my Shell's Popups settings, set **Inner element styling** to **Automatic** and turn on **Follow system theme**, then check that the theme is still in a folder called `LightBlur-Yaru`. If a newer Blur my Shell no longer does this, set the styling to **Light** by hand.
 
 **The taskbar is much whiter than the popups.** Set Simple Desktop's theme to **Dark**.
 
@@ -94,7 +99,7 @@ This removes the theme and puts your old settings back. Your extensions stay ins
 
 ## Customise
 
-Clone the repo first. Everything is in `theme/DarkText/gnome-shell/gnome-shell.css`:
+Clone the repo first. Everything is in `theme/LightBlur-Yaru/gnome-shell/gnome-shell.css`:
 
 - **Text colour:** change `#222226`.
 - **Weather card:** change `0.35`. Lower shows more blur, higher is whiter.
