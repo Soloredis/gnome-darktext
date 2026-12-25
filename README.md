@@ -8,15 +8,16 @@ GNOME has one light/dark switch for everything. This keeps it on dark for apps a
 
 Made for GNOME 51. Other versions may work but haven't been tried.
 
-There are two ways to use it:
+It comes in two parts. **Part 2 is optional**, and it includes Part 1, so you only run one command.
 
-| | [Theme only](#install-the-theme) | [Full setup](#install-the-full-setup) |
+| | [Part 1: Theme only](#part-1-theme-only) | [Part 2: Full setup](#part-2-full-setup-optional) |
 | --- | --- | --- |
 | **For** | You like the look | You want my whole desktop |
 | **Extensions** | You install four | It downloads all eight |
 | **Changes** | The look of the panel, popups and taskbar | That, plus tiling, shortcuts and other personal choices |
+| **Command** | `install.sh` | `full.sh` |
 
-## Install the theme
+## Part 1: Theme only
 
 **1. Install these extensions** from [Extension Manager](https://flathub.org/apps/com.mattjakeman.ExtensionManager) and turn them on:
 
@@ -37,59 +38,13 @@ curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/insta
 
 The installers save your current values for every setting they change, so you can undo it later.
 
-## What the theme installer changes
+That's everything for the theme. You can stop here.
 
-You don't need to do any of this by hand. It's here so you can check it, or fix one thing without running the installer again.
+## Part 2: Full setup (optional)
 
-| Where | Setting | Value |
-| --- | --- | --- |
-| Settings → Appearance | Style | Dark |
-| User Themes | Theme | LightBlur-Yaru |
-| Blur my Shell → Panel, Popups, Dock | Pipeline and styling | Defaults |
-| Blur my Shell → Panel | Disable in overview | Off |
-| Blur my Shell → Applications | Follow system theme | Off |
-| Blur my Shell → Overview → Background | Follow system theme | Off |
-| | Pipeline | Default |
-| Simple Desktop → Appearance | Theme | **Dark** |
-| | Background fill | Color, white |
-| | Transparency | Fixed, 50% |
-| Simple Desktop | Floating taskbar | On, corner radius 14 |
-| | Start button | App grid icon, with a separator |
-| | Activities button | Hidden |
-| | Super key opens the start menu | Off, so it opens the overview |
-| Simple Desktop → Start Menu → Start Menu Options | Match Taskbar Theme | **Off** |
-| | Start Menu Theme | GNOME Shell |
-| SimpleWeather → Details | Theme | System |
+Skip this if you only want the look. This is my own desktop, so it's opinionated. It changes shortcuts and turns on automatic tiling. Read the lists below first.
 
-### How does the theme control Blur my Shell?
-
-Blur my Shell's automatic mode picks light or dark styling. Normally that follows the system, but it makes an exception for Ubuntu's Yaru themes and goes by the theme's name instead. This theme has "Yaru" in its folder name, so automatic mode sees it as light, and the panel, popups and dock get light blur with dark text at their default settings.
-
-It isn't Ubuntu's Yaru theme and contains nothing from it. **Don't rename the folder**, and don't add "dark" to its name, or this stops working.
-
-Three settings still need changing, and the installer does it:
-
-- **Applications:** without this, app windows would get a light blur behind dark apps.
-- **Overview background:** without this, it would turn light. If you'd like it light, turn **Follow system theme** back on.
-- **Panel, Disable in overview:** the panel normally loses its blur in the overview, which would leave dark text on a dark background.
-
-### Why is Simple Desktop set to Dark?
-
-It looks backwards, but it's what makes the taskbar match the popups. On Light, or on System with this theme, Simple Desktop adds its own white layer over the blur, and the taskbar ends up much whiter than everything else. On Dark it doesn't add that layer, and this theme supplies the dark text.
-
-### Why a white background if the taskbar is blurred?
-
-It's only for the moment after you log in. Blur my Shell waits until GNOME has finished starting, and until then Simple Desktop draws its own background, which is dark on the Dark theme. White at 50% is close to the finished look, so you don't see a dark flash. Once the blur starts, these two settings are ignored, and Simple Desktop greys them out.
-
-### What about the start menu?
-
-Setting the taskbar to Dark is only meant to fix the taskbar. The start menu has its own theme setting, and **GNOME Shell** is the right choice because this theme makes the shell light.
-
-That setting only counts when **Match Taskbar Theme** is off, so the installer turns it off. Otherwise the menu copies the taskbar's theme instead.
-
-## Install the full setup
-
-This is my own desktop, so it's opinionated. It changes shortcuts and turns on automatic tiling. Read the lists below first.
+You don't need to run Part 1 first or install any extensions yourself. This does both.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/full.sh | bash
@@ -165,6 +120,56 @@ curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/unins
 ```
 
 This works for both. It removes the theme and puts your old settings back. The extensions stay on your computer, but any that the full setup turned on are turned off again.
+
+## What the theme installer changes
+
+You don't need to do any of this by hand. It's here so you can check it, or fix one thing without running the installer again.
+
+| Where | Setting | Value |
+| --- | --- | --- |
+| Settings → Appearance | Style | Dark |
+| User Themes | Theme | LightBlur-Yaru |
+| Blur my Shell → Panel, Popups, Dock | Pipeline and styling | Defaults |
+| Blur my Shell → Panel | Disable in overview | Off |
+| Blur my Shell → Applications | Follow system theme | Off |
+| Blur my Shell → Overview → Background | Follow system theme | Off |
+| | Pipeline | Default |
+| Simple Desktop → Appearance | Theme | **Dark** |
+| | Background fill | Color, white |
+| | Transparency | Fixed, 50% |
+| Simple Desktop | Floating taskbar | On, corner radius 14 |
+| | Start button | App grid icon, with a separator |
+| | Activities button | Hidden |
+| | Super key opens the start menu | Off, so it opens the overview |
+| Simple Desktop → Start Menu → Start Menu Options | Match Taskbar Theme | **Off** |
+| | Start Menu Theme | GNOME Shell |
+| SimpleWeather → Details | Theme | System |
+
+### How does the theme control Blur my Shell?
+
+Blur my Shell's automatic mode picks light or dark styling. Normally that follows the system, but it makes an exception for Ubuntu's Yaru themes and goes by the theme's name instead. This theme has "Yaru" in its folder name, so automatic mode sees it as light, and the panel, popups and dock get light blur with dark text at their default settings.
+
+It isn't Ubuntu's Yaru theme and contains nothing from it. **Don't rename the folder**, and don't add "dark" to its name, or this stops working.
+
+Three settings still need changing, and the installer does it:
+
+- **Applications:** without this, app windows would get a light blur behind dark apps.
+- **Overview background:** without this, it would turn light. If you'd like it light, turn **Follow system theme** back on.
+- **Panel, Disable in overview:** the panel normally loses its blur in the overview, which would leave dark text on a dark background.
+
+### Why is Simple Desktop set to Dark?
+
+It looks backwards, but it's what makes the taskbar match the popups. On Light, or on System with this theme, Simple Desktop adds its own white layer over the blur, and the taskbar ends up much whiter than everything else. On Dark it doesn't add that layer, and this theme supplies the dark text.
+
+### Why a white background if the taskbar is blurred?
+
+It's only for the moment after you log in. Blur my Shell waits until GNOME has finished starting, and until then Simple Desktop draws its own background, which is dark on the Dark theme. White at 50% is close to the finished look, so you don't see a dark flash. Once the blur starts, these two settings are ignored, and Simple Desktop greys them out.
+
+### What about the start menu?
+
+Setting the taskbar to Dark is only meant to fix the taskbar. The start menu has its own theme setting, and **GNOME Shell** is the right choice because this theme makes the shell light.
+
+That setting only counts when **Match Taskbar Theme** is off, so the installer turns it off. Otherwise the menu copies the taskbar's theme instead.
 
 ## Troubleshooting
 
