@@ -1,10 +1,12 @@
-# DarkText for GNOME
+# Twilight-Yaru for GNOME
 
 Dark text on a light, blurred panel and popups, while your apps stay in dark mode.
 
 ![My desktop, with a light blurred taskbar and dark apps](screenshots/desktop.jpg)
 
 GNOME has one light/dark switch for everything. This keeps it on dark for apps and gives only the shell (taskbar, calendar, notifications, Quick Settings, weather) dark text. Sidebar icons in Files and Settings follow your accent colour too.
+
+This isn't Ubuntu's Yaru theme. The name is there because [Blur my Shell needs it](#how-does-the-theme-control-blur-my-shell).
 
 Made for GNOME 51. Other versions may work but haven't been tried.
 
@@ -47,7 +49,7 @@ It comes in two parts. **Part 2 is optional**, and it includes Part 1, so you on
 **2. Paste this into a terminal:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/install.sh | bash
 ```
 
 **3. Log out and back in.**
@@ -65,7 +67,7 @@ Skip this if you only want the look. This is my own desktop, so it's opinionated
 You don't need to run Part 1 first or install any extensions yourself. This does both.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/full.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/full.sh | bash
 ```
 
 Log out and back in, then set your city in SimpleWeather.
@@ -73,7 +75,7 @@ Log out and back in, then set your city in SimpleWeather.
 To leave general GNOME settings alone (accent colour, window buttons, shortcuts and so on), use this instead:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/full.sh | bash -s -- --no-desktop
+curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/full.sh | bash -s -- --no-desktop
 ```
 
 It downloads the extensions from [extensions.gnome.org](https://extensions.gnome.org), matched to your GNOME version, and skips any you already have. If an optional one isn't available for your version, it tells you and carries on.
@@ -142,7 +144,7 @@ Run the same install command again.
 ## Uninstall
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Soloredis/gnome-darktext/main/uninstall.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/uninstall.sh | bash
 ```
 
 This works for both. It removes the theme and puts your old settings back. The extensions stay on your computer, but any that the full setup turned on are turned off again.
@@ -154,7 +156,7 @@ You don't need to do any of this by hand. It's here so you can check it, or fix 
 | Where | Setting | Value |
 | --- | --- | --- |
 | Settings → Appearance | Style | Dark |
-| User Themes | Theme | LightBlur-Yaru |
+| User Themes | Theme | Twilight-Yaru |
 | Blur my Shell → Panel, Popups, Dock | Pipeline and styling | Defaults |
 | Blur my Shell → Panel | Disable in overview | Off |
 | Blur my Shell → Applications | Follow system theme | Off |
@@ -207,9 +209,9 @@ That setting only counts when **Match Taskbar Theme** is off, so the installer t
 
 ## Troubleshooting
 
-**Nothing changed.** Log out and back in. Then check that User Themes is on and **LightBlur-Yaru** is selected in its settings.
+**Nothing changed.** Log out and back in. Then check that User Themes is on and **Twilight-Yaru** is selected in its settings.
 
-**The calendar text is white.** In Blur my Shell's Popups settings, set **Inner element styling** to **Automatic** and turn on **Follow system theme**, then check that the theme is still in a folder called `LightBlur-Yaru`. If a newer Blur my Shell no longer does this, set the styling to **Light** by hand.
+**The calendar text is white.** In Blur my Shell's Popups settings, set **Inner element styling** to **Automatic** and turn on **Follow system theme**, then check that the theme is still in a folder called `Twilight-Yaru`. If a newer Blur my Shell no longer does this, set the styling to **Light** by hand.
 
 **The taskbar is much whiter than the popups.** Set Simple Desktop's theme to **Dark**.
 
@@ -223,7 +225,7 @@ That setting only counts when **Match Taskbar Theme** is off, so the installer t
 
 ## Customise
 
-Clone the repo first. The panel and popups are in `theme/LightBlur-Yaru/gnome-shell/gnome-shell.css`:
+Clone the repo first. The panel and popups are in `theme/Twilight-Yaru/gnome-shell/gnome-shell.css`:
 
 - **Text colour:** change `#222226`.
 - **Weather card:** change `0.35`. Lower shows more blur, higher is whiter.

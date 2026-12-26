@@ -1,5 +1,5 @@
 /*
- * DarkText: dark text for the GNOME Shell panel and popups while apps stay dark.
+ * Twilight-Yaru: dark text for the GNOME Shell panel and popups while apps stay dark.
  * Loads GNOME's own light style, then fixes the few parts that need it.
  */
 @import url("resource:///org/gnome/shell/theme/gnome-shell-light.css");

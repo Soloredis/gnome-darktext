@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
-# Installs the DarkText theme and the extension settings it needs.
+# Installs Twilight-Yaru and the extension settings it needs.
 # Works from a copy of the repo (./install.sh) or straight from the web (curl ... | bash).
 # Safe to run again after an update. Undo everything with uninstall.sh
 set -euo pipefail
 
-REPO_URL="${DARKTEXT_URL:-https://raw.githubusercontent.com/Soloredis/gnome-darktext/main}"
-CSS=theme/LightBlur-Yaru/gnome-shell/gnome-shell.css
+REPO_URL="${DARKTEXT_URL:-https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main}"
+CSS=theme/Twilight-Yaru/gnome-shell/gnome-shell.css
 APP_CSS=theme/gtk-4.0/tweaks.css
 
 # Everything runs inside main, so a download that gets cut off does nothing.
 main() {
 
-THEME=LightBlur-Yaru
+THEME=Twilight-Yaru
 THEME_DIR="$HOME/.themes/$THEME"
 STATE_DIR="$HOME/.local/share/gnome-darktext"
 BACKUP="$STATE_DIR/previous-settings"
@@ -152,9 +152,11 @@ fi
 } >>"$GTK_CSS"
 rm -f "$NEW_APP_CSS"
 
-# Remove the folder this theme used before it was renamed.
-rm -f "$HOME/.themes/DarkText/gnome-shell/gnome-shell.css"
-rmdir "$HOME/.themes/DarkText/gnome-shell" "$HOME/.themes/DarkText" 2>/dev/null || true
+# Remove the folders this theme used under its earlier names.
+for old_name in DarkText LightBlur-Yaru; do
+  rm -f "$HOME/.themes/$old_name/gnome-shell/gnome-shell.css"
+  rmdir "$HOME/.themes/$old_name/gnome-shell" "$HOME/.themes/$old_name" 2>/dev/null || true
+done
 
 # Clear the theme first so GNOME reloads it if it was already selected.
 dconf write "$EXT/user-theme/name" "''"
@@ -182,7 +184,7 @@ fi
 
 echo
 if [ -z "${DARKTEXT_FULL:-}" ]; then
-  echo "DarkText is installed. Log out and back in to finish."
+  echo "Twilight-Yaru is installed. Log out and back in to finish."
 else
   echo "Theme installed."
 fi

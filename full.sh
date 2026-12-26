@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# The full setup: downloads every extension, installs the DarkText theme,
+# The full setup: downloads every extension, installs Twilight-Yaru,
 # then applies the rest of the settings. Undo the settings with uninstall.sh
 #
 # Options:
 #   --no-desktop   Leave general GNOME settings alone (accent, buttons, shortcuts)
 set -euo pipefail
 
-REPO_URL="${DARKTEXT_URL:-https://raw.githubusercontent.com/Soloredis/gnome-darktext/main}"
+REPO_URL="${DARKTEXT_URL:-https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main}"
 EGO_URL="${EGO_URL:-https://extensions.gnome.org}"
 
 # Everything runs inside main, so a download that gets cut off does nothing.
