@@ -24,6 +24,7 @@ STATE_DIR="$HOME/.local/share/gnome-darktext"
 BACKUP="$STATE_DIR/previous-settings"
 EXT=/org/gnome/shell/extensions
 ENABLED=/org/gnome/shell/enabled-extensions
+DISABLED=/org/gnome/shell/disabled-extensions
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
@@ -206,6 +207,7 @@ remember() {
 mkdir -p "$STATE_DIR"
 touch "$BACKUP"
 remember "$ENABLED"
+remember "$DISABLED"
 while read -r key _; do
   [ -n "$key" ] || continue
   remember "$key"
@@ -242,6 +244,21 @@ for uuid in "${ready[@]}"; do
   esac
 done
 dconf write "$ENABLED" "[$list]"
+
+# GNOME also keeps a list of extensions you've turned off, and it wins over the
+# list above. Take these ones off it, or they'd stay off.
+list="$(dconf read "$DISABLED")"
+list="${list#@as }"
+list="${list#[}"
+list="${list%]}"
+for uuid in "${ready[@]}"; do
+  list="$(sed "s/'$uuid'\(, \)\{0,1\}//; s/, $//" <<<"$list")"
+done
+if [ -n "$list" ]; then
+  dconf write "$DISABLED" "[$list]"
+else
+  dconf reset "$DISABLED"
+fi
 
 if [ -d /usr/share/gnome-shell/extensions/tiling-assistant@ubuntu.com ]; then
   echo
