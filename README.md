@@ -141,13 +141,29 @@ To get any of these back, run the same command with `enable`. The installers rem
 
 Run the same install command again.
 
+## Switching looks
+
+I have two setups: [Twilight-Yaru](https://github.com/Soloredis/Gnome-Twilight-Yaru-Theme) (light blurred taskbar, dark text) and [MacOS-Style-Gnome](https://github.com/Soloredis/MacOS-Style-Gnome) (top bar and dock).
+
+**To switch, just run the other one's install command**, then log out and back in. You don't need to uninstall first. It undoes this one's settings, turns off the extensions it doesn't use, and applies its own. Most extensions are shared, so there's little to download.
+
 ## Uninstall
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/uninstall.sh | bash
 ```
 
-This works for both. It removes the theme and puts your old settings back. The extensions stay on your computer, but any that the full setup turned on are turned off again.
+This works for both parts. It removes the theme and puts your old settings back. The extensions stay on your computer, but any that the full setup turned on are turned off again.
+
+**To delete the extensions as well:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/uninstall.sh | bash -s -- --remove-extensions
+```
+
+This deletes every extension on the list above, **including any you already had before**. Extensions that came with your system are left alone. You don't need this to switch looks.
+
+Log out and back in either way.
 
 ## What the theme installer changes
 

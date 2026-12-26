@@ -164,6 +164,37 @@ else
   fi
 fi
 
+# If the other look is installed, put back what it changed before applying this one.
+# Otherwise its settings would be saved here as "yours" and never get undone.
+undo_look() {
+  local dir="$HOME/.local/share/$1" marker="$2" name="$3" key value
+  local css="$HOME/.config/gtk-4.0/gtk.css"
+  local mode_change=/org/gnome/shell/extensions/simple-taskbar/panel-profile-transition
+  [ -f "$dir/previous-settings" ] || return 0
+  echo
+  echo "Switching from $name. Undoing its settings first."
+  dconf write "$mode_change" true
+  while read -r key value; do
+    [ -n "$key" ] || continue
+    if [ "$value" = reset ]; then
+      dconf reset "$key"
+    else
+      dconf write "$key" "$value"
+    fi
+  done <"$dir/previous-settings"
+  dconf reset "$mode_change"
+  if [ -f "$css" ] && grep -q "$marker: begin" "$css" && grep -q "$marker: end" "$css"; then
+    sed -i --follow-symlinks "/$marker: begin/,/$marker: end/d" "$css"
+  fi
+  if [ -f "$dir/previous-app-tweaks.css" ]; then
+    mkdir -p "$(dirname "$css")"
+    cat "$dir/previous-app-tweaks.css" >>"$css"
+  fi
+  rm -f "$dir/previous-settings" "$dir/previous-app-tweaks.css"
+  rmdir "$dir" 2>/dev/null || true
+}
+undo_look macos-style-gnome macos-style-gnome MacOS-Style-Gnome
+
 # Remember each old value once, so running this again doesn't overwrite it.
 remember() {
   local old
@@ -200,6 +231,10 @@ list="$(dconf read "$ENABLED")"
 list="${list#@as }"
 list="${list#[}"
 list="${list%]}"
+# These belong to MacOS-Style-Gnome and would get in the way here.
+for uuid in globalmenu@ShiroOSL.github.io sanket@narkagni; do
+  list="$(sed "s/'$uuid'\(, \)\{0,1\}//; s/, $//" <<<"$list")"
+done
 for uuid in "${ready[@]}"; do
   case "$list" in
     *"'$uuid'"*) ;;

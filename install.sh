@@ -125,6 +125,55 @@ $EXT/simple-weather/theme reset
 $EXT/user-theme/name '$THEME'
 "
 
+# If the other look is installed, put back what it changed before applying this one.
+# Otherwise its settings would be saved here as "yours" and never get undone.
+undo_look() {
+  local dir="$HOME/.local/share/$1" marker="$2" name="$3" key value
+  local css="$HOME/.config/gtk-4.0/gtk.css"
+  local mode_change=/org/gnome/shell/extensions/simple-taskbar/panel-profile-transition
+  [ -f "$dir/previous-settings" ] || return 0
+  echo
+  echo "Switching from $name. Undoing its settings first."
+  dconf write "$mode_change" true
+  while read -r key value; do
+    [ -n "$key" ] || continue
+    if [ "$value" = reset ]; then
+      dconf reset "$key"
+    else
+      dconf write "$key" "$value"
+    fi
+  done <"$dir/previous-settings"
+  dconf reset "$mode_change"
+  if [ -f "$css" ] && grep -q "$marker: begin" "$css" && grep -q "$marker: end" "$css"; then
+    sed -i --follow-symlinks "/$marker: begin/,/$marker: end/d" "$css"
+  fi
+  if [ -f "$dir/previous-app-tweaks.css" ]; then
+    mkdir -p "$(dirname "$css")"
+    cat "$dir/previous-app-tweaks.css" >>"$css"
+  fi
+  rm -f "$dir/previous-settings" "$dir/previous-app-tweaks.css"
+  rmdir "$dir" 2>/dev/null || true
+}
+undo_look macos-style-gnome macos-style-gnome MacOS-Style-Gnome
+
+# If Simple Desktop is in another mode, such as a top bar with a dock, switch it
+# back to a taskbar and clear the sizes that mode set.
+BAR=$EXT/simple-taskbar
+if [ "$(dconf read "$BAR/default-gnome-panel")" = true ]; then
+  SETTINGS+="$BAR/active-panel-mode 'taskbar'
+$BAR/default-gnome-panel false
+$BAR/macos-dock-theme-enabled false
+$BAR/dock/dock-mode false
+$BAR/panel-position 'bottom'
+"
+  for key in panel-height panel-button-padding clock-position icon-size hide-dash-enabled \
+    launch-to-desktop-enabled show-desktop-button-visible show-pinned-app-separator \
+    subtle-screen-indicators windows-start-menu-enabled gnome-start-button-visible spotlight-enabled; do
+    SETTINGS+="$BAR/$key reset
+"
+  done
+fi
+
 # Remember each old value once, so running this again doesn't overwrite it.
 mkdir -p "$STATE_DIR"
 touch "$BACKUP"
@@ -142,6 +191,11 @@ mv "$NEW_CSS" "$THEME_DIR/gnome-shell/gnome-shell.css"
 # Add the Files and Settings tweaks, replacing the block from an earlier run.
 mkdir -p "$(dirname "$GTK_CSS")"
 remove_app_tweaks
+# These came from my earlier guide. Keep a copy so uninstalling can put them back.
+if [ -f "$GTK_CSS" ] && grep -q "Custom tweaks: begin" "$GTK_CSS" && grep -q "Custom tweaks: end" "$GTK_CSS"; then
+  sed -n '/Custom tweaks: begin/,/Custom tweaks: end/p' "$GTK_CSS" >>"$STATE_DIR/previous-app-tweaks.css"
+  sed -i --follow-symlinks '/Custom tweaks: begin/,/Custom tweaks: end/d' "$GTK_CSS"
+fi
 if [ -s "$GTK_CSS" ] && [ -n "$(tail -c 1 "$GTK_CSS")" ]; then
   echo >>"$GTK_CSS"
 fi
@@ -161,6 +215,8 @@ done
 # Clear the theme first so GNOME reloads it if it was already selected.
 dconf write "$EXT/user-theme/name" "''"
 
+# Stops Simple Desktop swapping its own saved settings in halfway through.
+dconf write "$BAR/panel-profile-transition" true
 while read -r key value; do
   [ -n "$key" ] || continue
   if [ "$value" = reset ]; then
@@ -169,6 +225,7 @@ while read -r key value; do
     dconf write "$key" "$value"
   fi
 done <<<"$SETTINGS"
+dconf reset "$BAR/panel-profile-transition"
 
 # full.sh turns on every extension itself.
 if [ -z "${DARKTEXT_FULL:-}" ]; then
