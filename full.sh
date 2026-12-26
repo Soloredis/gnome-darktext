@@ -87,6 +87,8 @@ just-perfection-desktop@just-perfection optional Just Perfection
 gnome-mosaic@jardon.github.com optional Mosaic
 rounded-window-corners@ztrahmet.github.io optional Rounded Window Corners Native
 appindicatorsupport@rgcjonas.gmail.com optional AppIndicator Support
+workspace-indicator@gnome-shell-extensions.gcampax.github.com optional Workspace Indicator
+caffeine@patapon.info optional Caffeine
 EOF
 
 # Path, then value ("reset" means the default).
@@ -94,13 +96,10 @@ SETTINGS="
 /org/gnome/shell/disable-user-extensions false
 $EXT/blur-my-shell/panel/static-blur false
 $EXT/blur-my-shell/dash-to-dock/static-blur false
-$EXT/blur-my-shell/appfolder/style-dialogs 0
+$EXT/blur-my-shell/appfolder/style-dialogs reset
+$EXT/blur-my-shell/appfolder/override-background false
 $EXT/blur-my-shell/popup/pipeline-dialog-backdrop 'pipeline_default'
-$EXT/blur-my-shell/applications/blur true
-$EXT/blur-my-shell/applications/blur-on-overview true
-$EXT/blur-my-shell/applications/dynamic-opacity false
-$EXT/blur-my-shell/applications/opacity 230
-$EXT/blur-my-shell/applications/whitelist ['com.mattjakeman.ExtensionManager', 'org.gnome.Nautilus', 'org.gnome.Settings', 'org.gnome.Console', 'org.gnome.tweaks', 'org.gnome.Weather']
+$EXT/blur-my-shell/applications/blur false
 $EXT/just-perfection/activities-button false
 $EXT/just-perfection/events-button false
 $EXT/just-perfection/weather false
@@ -130,7 +129,7 @@ $EXT/gnome-mosaic/resize-shrink-down @as []
 $EXT/simple-weather/panel-box 'left'
 $EXT/simple-weather/panel-offset 100.0
 $EXT/simple-weather/unit-preset 'us'
-$EXT/simple-taskbar/start-menu-pinned-apps ['discord.desktop', 'com.unity.UnityHub.desktop', 'com.jetbrains.Rider.desktop', 'org.gnome.TextEditor.desktop', 'org.kde.krita.desktop', 'com.bitwig.BitwigStudio.desktop', 'org.gnome.Characters.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.clocks.desktop', 'com.mattjakeman.ExtensionManager.desktop', 'org.gnome.SystemMonitor.desktop', 'org.gnome.Logs.desktop', 'org.libreoffice.LibreOffice.base.desktop', 'org.libreoffice.LibreOffice.calc.desktop', 'org.libreoffice.LibreOffice.impress.desktop', 'org.libreoffice.LibreOffice.draw.desktop', 'arch-update.desktop', 'org.gnome.Software.desktop']
+$EXT/simple-taskbar/start-menu-pinned-apps ['discord.desktop', 'com.unity.UnityHub.desktop', 'com.jetbrains.Rider.desktop', 'org.gnome.TextEditor.desktop', 'org.kde.krita.desktop', 'com.bitwig.BitwigStudio.desktop', 'org.gnome.Characters.desktop', 'org.gnome.Calculator.desktop', 'org.gnome.clocks.desktop', 'com.mattjakeman.ExtensionManager.desktop', 'org.gnome.SystemMonitor.desktop', 'org.gnome.Logs.desktop', 'org.libreoffice.LibreOffice.base.desktop', 'org.libreoffice.LibreOffice.calc.desktop', 'org.libreoffice.LibreOffice.impress.desktop', 'org.libreoffice.LibreOffice.draw.desktop', 'arch-update.desktop', 'org.gnome.Software.desktop', 'io.github.kolunmi.Bazaar.desktop']
 "
 
 if [ "$desktop" = yes ]; then

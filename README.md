@@ -2,9 +2,9 @@
 
 Dark text on a light, blurred panel and popups, while your apps stay in dark mode.
 
-![Calendar popup with dark text on a light blur](screenshots/calendar.png)
+![My desktop, with a light blurred taskbar and dark apps](screenshots/desktop.jpg)
 
-GNOME has one light/dark switch for everything. This keeps it on dark for apps and gives only the shell (taskbar, calendar, notifications, Quick Settings, weather) dark text.
+GNOME has one light/dark switch for everything. This keeps it on dark for apps and gives only the shell (taskbar, calendar, notifications, Quick Settings, weather) dark text. Sidebar icons in Files and Settings follow your accent colour too.
 
 Made for GNOME 51. Other versions may work but haven't been tried.
 
@@ -13,11 +13,27 @@ It comes in two parts. **Part 2 is optional**, and it includes Part 1, so you on
 | | [Part 1: Theme only](#part-1-theme-only) | [Part 2: Full setup](#part-2-full-setup-optional) |
 | --- | --- | --- |
 | **For** | You like the look | You want my whole desktop |
-| **Extensions** | You install four | It downloads all eight |
-| **Changes** | The look of the panel, popups and taskbar | That, plus tiling, shortcuts and other personal choices |
+| **Extensions** | You install four | It downloads all ten |
+| **Changes** | The look of the panel, popups, taskbar, Files and Settings | That, plus tiling, shortcuts and other personal choices |
 | **Command** | `install.sh` | `full.sh` |
 
 ## Part 1: Theme only
+
+![Start menu](screenshots/start-menu.jpg)
+
+| Calendar | Quick Settings |
+| --- | --- |
+| ![Calendar and notifications](screenshots/calendar.jpg) | ![Quick Settings](screenshots/quick-settings.jpg) |
+
+| Weather | Search |
+| --- | --- |
+| ![Weather popup](screenshots/weather.jpg) | ![Overview search](screenshots/search.jpg) |
+
+**Sidebar icons follow your accent colour.** This is yellow:
+
+![Files and Settings with yellow sidebar icons](screenshots/accent.jpg)
+
+### Install
 
 **1. Install these extensions** from [Extension Manager](https://flathub.org/apps/com.mattjakeman.ExtensionManager) and turn them on:
 
@@ -44,6 +60,8 @@ That's everything for the theme. You can stop here.
 
 Skip this if you only want the look. This is my own desktop, so it's opinionated. It changes shortcuts and turns on automatic tiling. Read the lists below first.
 
+![My desktop with workspace previews in the taskbar](screenshots/workspaces.jpg)
+
 You don't need to run Part 1 first or install any extensions yourself. This does both.
 
 ```bash
@@ -62,7 +80,7 @@ It downloads the extensions from [extensions.gnome.org](https://extensions.gnome
 
 ### Extensions
 
-User Themes, Blur my Shell, Simple Desktop, SimpleWeather, Just Perfection, Mosaic, Rounded Window Corners Native, and AppIndicator and KStatusNotifierItem Support.
+User Themes, Blur my Shell, Simple Desktop, SimpleWeather, Just Perfection, Mosaic, Rounded Window Corners Native, AppIndicator and KStatusNotifierItem Support, Workspace Indicator (the workspace previews in the taskbar), and Caffeine (keeps the screen awake).
 
 ### Settings on top of the theme
 
@@ -70,7 +88,7 @@ User Themes, Blur my Shell, Simple Desktop, SimpleWeather, Just Perfection, Mosa
 | --- | --- |
 | Just Perfection | Hides Activities, and the events, weather and world clocks in the calendar. Starts on the desktop. Workspace previews always show in the overview, at 14%. Double-tapping Super no longer opens the app grid. |
 | Mosaic | Tiles windows automatically, 2 px gaps, 4 px border, no panel icon, resize shortcuts off |
-| Blur my Shell | Dark blur behind Files, Settings, Console, Tweaks, Weather and Extension Manager. Panel and dock blur whatever is behind them, not just the wallpaper. |
+| Blur my Shell | No blur behind apps. Panel and dock blur whatever is behind them, not just the wallpaper. |
 | SimpleWeather | Left side of the panel, US units |
 | Simple Desktop | My pinned apps in the start menu |
 | GNOME | Teal accent, minimise and maximise buttons, no hot corner, no edge tiling (Mosaic does that) |
@@ -142,6 +160,8 @@ You don't need to do any of this by hand. It's here so you can check it, or fix 
 | Blur my Shell → Applications | Follow system theme | Off |
 | Blur my Shell → Overview → Background | Follow system theme | Off |
 | | Pipeline | Default |
+| Blur my Shell → Screenshot | Follow system theme | Off |
+| | Pipeline | Default |
 | Simple Desktop → Appearance | Theme | **Dark** |
 | | Background fill | Color, white |
 | | Transparency | Fixed, 50% |
@@ -152,6 +172,11 @@ You don't need to do any of this by hand. It's here so you can check it, or fix 
 | Simple Desktop → Start Menu → Start Menu Options | Match Taskbar Theme | **Off** |
 | | Start Menu Theme | GNOME Shell |
 | SimpleWeather → Details | Theme | System |
+| Files and Settings | Sidebar icons | Accent colour |
+| | List hover | Slightly stronger |
+| Files | Sidebar | Slightly see-through |
+
+The Files and Settings changes go in a marked block in `~/.config/gtk-4.0/gtk.css`. Anything else in that file is left alone, and uninstalling removes only that block.
 
 ### How does the theme control Blur my Shell?
 
@@ -159,10 +184,11 @@ Blur my Shell's automatic mode picks light or dark styling. Normally that follow
 
 It isn't Ubuntu's Yaru theme and contains nothing from it. **Don't rename the folder**, and don't add "dark" to its name, or this stops working.
 
-Three settings still need changing, and the installer does it:
+Four settings still need changing, and the installer does it:
 
 - **Applications:** without this, app windows would get a light blur behind dark apps.
 - **Overview background:** without this, it would turn light. If you'd like it light, turn **Follow system theme** back on.
+- **Screenshot:** without this, the background would turn light when you pick a window to capture.
 - **Panel, Disable in overview:** the panel normally loses its blur in the overview, which would leave dark text on a dark background.
 
 ### Why is Simple Desktop set to Dark?
@@ -197,9 +223,13 @@ That setting only counts when **Match Taskbar Theme** is off, so the installer t
 
 ## Customise
 
-Clone the repo first. Everything is in `theme/LightBlur-Yaru/gnome-shell/gnome-shell.css`:
+Clone the repo first. The panel and popups are in `theme/LightBlur-Yaru/gnome-shell/gnome-shell.css`:
 
 - **Text colour:** change `#222226`.
 - **Weather card:** change `0.35`. Lower shows more blur, higher is whiter.
+
+The Files and Settings changes are in `theme/gtk-4.0/tweaks.css`:
+
+- **Files sidebar:** change `0.95`. Lower is more see-through.
 
 Run `./install.sh` afterwards to apply it.

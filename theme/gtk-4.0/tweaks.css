@@ -1,0 +1,15 @@
+/* Files: accent-coloured sidebar icons */
+window.nautilus-window placessidebar row box > image:first-child { color: @accent_bg_color; }
+
+/* Other apps, like Settings: accent-coloured sidebar icons */
+.navigation-sidebar image { color: @accent_bg_color; opacity: 1; }
+
+/* Slightly stronger hover in lists */
+columnview > listview > row:hover:not(:selected) {
+  background-color: alpha(currentColor, 0.08);
+}
+
+/* Files: slightly see-through sidebar */
+.nautilus-window { background-color: transparent; }
+.nautilus-window .sidebar-pane { background-color: alpha(@sidebar_bg_color, 0.95); }
+.nautilus-window overlay-split-view > widget:not(.sidebar-pane) { background-color: @view_bg_color; }

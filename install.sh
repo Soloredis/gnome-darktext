@@ -6,6 +6,7 @@ set -euo pipefail
 
 REPO_URL="${DARKTEXT_URL:-https://raw.githubusercontent.com/Soloredis/gnome-darktext/main}"
 CSS=theme/LightBlur-Yaru/gnome-shell/gnome-shell.css
+APP_CSS=theme/gtk-4.0/tweaks.css
 
 # Everything runs inside main, so a download that gets cut off does nothing.
 main() {
@@ -15,6 +16,9 @@ THEME_DIR="$HOME/.themes/$THEME"
 STATE_DIR="$HOME/.local/share/gnome-darktext"
 BACKUP="$STATE_DIR/previous-settings"
 EXT=/org/gnome/shell/extensions
+GTK_CSS="$HOME/.config/gtk-4.0/gtk.css"
+GTK_BEGIN="/* gnome-darktext: begin */"
+GTK_END="/* gnome-darktext: end */"
 USER_THEMES=user-theme@gnome-shell-extensions.gcampax.github.com
 BLUR=blur-my-shell@aunetx
 
@@ -63,14 +67,24 @@ simple-taskbar@sultech Simple Desktop
 simple-weather@romanlefler.com SimpleWeather
 EOF
 
-# Get the theme file before changing anything: from this folder, or from the web.
+# Take this theme's block out of gtk.css, leaving anything else in it alone.
+remove_app_tweaks() {
+  if [ -f "$GTK_CSS" ] && grep -qF "$GTK_BEGIN" "$GTK_CSS" && grep -qF "$GTK_END" "$GTK_CSS"; then
+    sed -i --follow-symlinks '\|gnome-darktext: begin|,\|gnome-darktext: end|d' "$GTK_CSS"
+  fi
+}
+
+# Get the theme files before changing anything: from this folder, or from the web.
 NEW_CSS="$(mktemp)"
+NEW_APP_CSS="$(mktemp)"
 chmod 644 "$NEW_CSS"
 HERE="$(dirname "${BASH_SOURCE[0]:-}")"
 if [ -n "${BASH_SOURCE[0]:-}" ] && [ -f "$HERE/$CSS" ]; then
   cp "$HERE/$CSS" "$NEW_CSS"
-elif ! curl -fsSL "$REPO_URL/$CSS" -o "$NEW_CSS"; then
-  rm -f "$NEW_CSS"
+  cp "$HERE/$APP_CSS" "$NEW_APP_CSS"
+elif ! curl -fsSL "$REPO_URL/$CSS" -o "$NEW_CSS" ||
+  ! curl -fsSL "$REPO_URL/$APP_CSS" -o "$NEW_APP_CSS"; then
+  rm -f "$NEW_CSS" "$NEW_APP_CSS"
   echo "Couldn't download the theme. Nothing was changed." >&2
   exit 1
 fi
@@ -91,6 +105,8 @@ $EXT/blur-my-shell/applications/pipeline-auto-mode false
 $EXT/blur-my-shell/overview/pipeline-auto-mode false
 $EXT/blur-my-shell/overview/pipeline reset
 $EXT/blur-my-shell/panel/unblur-in-overview false
+$EXT/blur-my-shell/screenshot/pipeline-auto-mode false
+$EXT/blur-my-shell/screenshot/pipeline reset
 $EXT/simple-taskbar/panel-theme-follow-system false
 $EXT/simple-taskbar/panel-theme 'dark'
 $EXT/simple-taskbar/custom-panel-color-enabled true
@@ -122,6 +138,19 @@ done <<<"$SETTINGS"
 
 mkdir -p "$THEME_DIR/gnome-shell"
 mv "$NEW_CSS" "$THEME_DIR/gnome-shell/gnome-shell.css"
+
+# Add the Files and Settings tweaks, replacing the block from an earlier run.
+mkdir -p "$(dirname "$GTK_CSS")"
+remove_app_tweaks
+if [ -s "$GTK_CSS" ] && [ -n "$(tail -c 1 "$GTK_CSS")" ]; then
+  echo >>"$GTK_CSS"
+fi
+{
+  echo "$GTK_BEGIN"
+  cat "$NEW_APP_CSS"
+  echo "$GTK_END"
+} >>"$GTK_CSS"
+rm -f "$NEW_APP_CSS"
 
 # Remove the folder this theme used before it was renamed.
 rm -f "$HOME/.themes/DarkText/gnome-shell/gnome-shell.css"
