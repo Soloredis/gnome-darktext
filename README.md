@@ -92,7 +92,7 @@ User Themes, Blur my Shell, Simple Desktop, SimpleWeather, Just Perfection, Mosa
 | Mosaic | Tiles windows automatically, 2 px gaps, 4 px border, no panel icon, resize shortcuts off |
 | Blur my Shell | No blur behind apps. Panel and dock blur whatever is behind them, not just the wallpaper. |
 | SimpleWeather | Left side of the panel, US units |
-| Simple Desktop | My pinned apps in the start menu |
+| Simple Desktop | My pinned apps in the start menu, and System Monitor as the task manager. Scrolling over the taskbar no longer switches workspaces, as the workspace previews do that |
 | GNOME | Teal accent, minimise and maximise buttons, no hot corner, no edge tiling (Mosaic does that) |
 
 ### Shortcuts
