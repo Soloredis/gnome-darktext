@@ -19,6 +19,8 @@ It comes in two parts. **Part 2 is optional**, and it includes Part 1, so you on
 | **Changes** | The look of the panel, popups, taskbar, Files and Settings | That, plus tiling, shortcuts and other personal choices |
 | **Command** | `install.sh` | `full.sh` |
 
+**Already using my MacOS-Style-Gnome look?** Follow [Switching looks](#switching-looks) first.
+
 ## Part 1: Theme only
 
 ![Start menu](screenshots/start-menu.jpg)
@@ -145,7 +147,29 @@ Run the same install command again.
 
 I have two setups: [Twilight-Yaru](https://github.com/Soloredis/Gnome-Twilight-Yaru-Theme) (light blurred taskbar, dark text) and [MacOS-Style-Gnome](https://github.com/Soloredis/MacOS-Style-Gnome) (top bar and dock).
 
-**To switch, just run the other one's install command**, then log out and back in. You don't need to uninstall first. It undoes this one's settings, turns off the extensions it doesn't use, and applies its own. Most extensions are shared, so there's little to download.
+**Log out in between.** Going straight from one to the other can break tiling and leave extensions stuck off until you log out.
+
+To go from Twilight-Yaru to MacOS-Style-Gnome:
+
+**1. Remove this look and its extensions:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/uninstall.sh | bash -s -- --remove-extensions
+```
+
+This deletes every extension on the list above, **including any you already had before**. Extensions that came with your system are left alone.
+
+**2. Log out and back in.**
+
+**3. Install the other look:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Soloredis/MacOS-Style-Gnome/main/install.sh | bash
+```
+
+**4. Log out and back in again.**
+
+Going the other way? Follow the [same steps in the MacOS-Style-Gnome README](https://github.com/Soloredis/MacOS-Style-Gnome#switching-looks).
 
 ## Uninstall
 
@@ -161,7 +185,7 @@ This works for both parts. It removes the theme and puts your old settings back.
 curl -fsSL https://raw.githubusercontent.com/Soloredis/Gnome-Twilight-Yaru-Theme/main/uninstall.sh | bash -s -- --remove-extensions
 ```
 
-This deletes every extension on the list above, **including any you already had before**. Extensions that came with your system are left alone. You don't need this to switch looks.
+This deletes every extension on the list above, **including any you already had before**. Extensions that came with your system are left alone.
 
 Log out and back in either way.
 
